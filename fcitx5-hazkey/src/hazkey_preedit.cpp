@@ -46,12 +46,18 @@ void HazkeyPreedit::setMultiSegmentPreedit(std::vector<std::string> &texts,
 }
 
 void HazkeyPreedit::commitPreedit() {
+    std::string text;
     if (ic_->capabilityFlags().test(CapabilityFlag::Preedit)) {
-        ic_->commitString(
-            ic_->inputPanel().clientPreedit().toStringForCommit());
+        text = ic_->inputPanel().clientPreedit().toStringForCommit();
     } else {
-        ic_->commitString(ic_->inputPanel().preedit().toStringForCommit());
+        text = ic_->inputPanel().preedit().toStringForCommit();
     }
+
+    if (text.empty()) {
+        return;
+    }
+
+    ic_->commitString(text);
 }
 
 }  // namespace fcitx
