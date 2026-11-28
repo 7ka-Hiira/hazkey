@@ -42,6 +42,11 @@ void HazkeyPreedit::setMultiSegmentPreedit(std::vector<std::string> &texts,
             preedit.append(texts[i], TextFormatFlag::Underline);
         }
     }
+    if (cursorSegment < 0) {
+        // No highlighted segment (plain/live preedit): put the caret at the
+        // end, otherwise clients such as Chromium draw it at the start.
+        preedit.setCursor(preedit.textLength());
+    }
     setPreedit(preedit);
 }
 
